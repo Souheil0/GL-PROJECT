@@ -60,7 +60,42 @@ const establishments = [
 
     // Écoles/Instituts
     { name: "Institut National de Formation en Informatique (INFI)", nameAr: "المعهد الوطني للتكوين في الإعلام الآلي", type: "INSTITUTE", city: "Alger", wilaya: "Alger" },
-    { name: "École Supérieure de Commerce (ESTIN)", nameAr: "المدرسة العليا للتجارة", type: "SCHOOL", city: "Alger", wilaya: "Alger" },
+    { name: "École Supérieure en Sciences et Technologies de l'Informatique et du Numérique (ESTIN)", nameAr: "المدرسة العليا في علوم وتكنولوجيات الإعلام الآلي والرقمنة", type: "SCHOOL", city: "Amizour", wilaya: "Béjaïa" },
+    { name: "École Nationale Supérieure de Technologie (ENST)", nameAr: "المدرسة الوطنية العليا للتكنولوجيا", type: "SCHOOL", city: "Alger", wilaya: "Alger" },
+    { name: "École Nationale Supérieure d'Hydraulique (ENSH)", nameAr: "المدرسة الوطنية العليا للري", type: "SCHOOL", city: "Blida", wilaya: "Blida" },
+    { name: "École Nationale Supérieure des Travaux Publics (ENSTP)", nameAr: "المدرسة الوطنية العليا للأشغال العمومية", type: "SCHOOL", city: "Alger", wilaya: "Alger" },
+    { name: "École Polytechnique d'Architecture et d'Urbanisme (EPAU)", nameAr: "المدرسة المتعددة التقنيات للهندسة المعمارية والعمران", type: "SCHOOL", city: "Alger", wilaya: "Alger" },
+    { name: "École Supérieure de Commerce (ESC)", nameAr: "المدرسة العليا للتجارة", type: "SCHOOL", city: "Kolea", wilaya: "Tipaza" },
+    { name: "École Supérieure de Banque (ESB)", nameAr: "المدرسة العليا للمصرفة", type: "SCHOOL", city: "Alger", wilaya: "Alger" },
+    { name: "Université de Boumerdès - M'Hamed Bougara", nameAr: "جامعة بومرداس", type: "UNIVERSITY", city: "Boumerdès", wilaya: "Boumerdès" },
+    { name: "Université de Chlef - Hassiba Benbouali", nameAr: "جامعة الشلف", type: "UNIVERSITY", city: "Chlef", wilaya: "Chlef" },
+    { name: "Université de Batna 1 - Hadj Lakhdar", nameAr: "جامعة باتنة 1", type: "UNIVERSITY", city: "Batna", wilaya: "Batna" },
+    { name: "Université de Batna 2 - Mostefa Ben Boulaïd", nameAr: "جامعة باتنة 2", type: "UNIVERSITY", city: "Batna", wilaya: "Batna" },
+    { name: "Université de Constantine 2 - Abdelhamid Mehri", nameAr: "جامعة قسنطينة 2 عبد الحميد مهري", type: "UNIVERSITY", city: "Constantine", wilaya: "Constantine" },
+    { name: "Université de Constantine 3 - Salah Bounider", nameAr: "جامعة قسنطينة 3 صالح بونيدر", type: "UNIVERSITY", city: "Constantine", wilaya: "Constantine" },
+    { name: "Université de Blida 2 - Lounici Ali", nameAr: "جامعة البليدة 2 لونيسي علي", type: "UNIVERSITY", city: "El Affroun", wilaya: "Blida" },
+    { name: "Université de Tipaza - Morsli Abdellah", nameAr: "جامعة تيبازة مرسلي عبد الله", type: "UNIVERSITY", city: "Tipaza", wilaya: "Tipaza" },
+    { name: "Université de Bouira - Akli Mohand Oulhadj", nameAr: "جامعة البويرة أكلي محند أولحاج", type: "UNIVERSITY", city: "Bouira", wilaya: "Bouira" },
+    { name: "Université de Djelfa - Ziane Achour", nameAr: "جامعة الجلفة زيان عاشور", type: "UNIVERSITY", city: "Djelfa", wilaya: "Djelfa" },
+    { name: "Université de Laghouat - Amar Telidji", nameAr: "جامعة الأغواط عمار ثليجي", type: "UNIVERSITY", city: "Laghouat", wilaya: "Laghouat" },
+    { name: "Université de M'sila - Mohamed Boudiaf", nameAr: "جامعة المسيلة محمد بوضياف", type: "UNIVERSITY", city: "M'sila", wilaya: "M'sila" },
+    { name: "Université de Bordj Bou Arreridj - Mohamed Bachir El Ibrahimi", nameAr: "جامعة برج بوعريريج محمد بشير الإبراهيمي", type: "UNIVERSITY", city: "Bordj Bou Arreridj", wilaya: "Bordj Bou Arreridj" },
+    { name: "Université de Sétif 2 - Mohamed Lamine Debaghine", nameAr: "جامعة سطيف 2 محمد لمين دباغين", type: "UNIVERSITY", city: "Sétif", wilaya: "Sétif" },
+    { name: "Université de Skikda - 20 Août 1955", nameAr: "جامعة سكيكدة 20 أوت 1955", type: "UNIVERSITY", city: "Skikda", wilaya: "Skikda" },
+    { name: "Université de Jijel - Mohammed Seddik Ben Yahia", nameAr: "جامعة جيجل محمد الصديق بن يحيى", type: "UNIVERSITY", city: "Jijel", wilaya: "Jijel" },
+    { name: "Université de Guelma - 8 Mai 1945", nameAr: "جامعة قالمة 8 ماي 1945", type: "UNIVERSITY", city: "Guelma", wilaya: "Guelma" },
+    { name: "Université de Souk Ahras - Mohamed-Chérif Messaadia", nameAr: "جامعة سوق أهراس محمد الشريف مساعدية", type: "UNIVERSITY", city: "Souk Ahras", wilaya: "Souk Ahras" },
+    { name: "Université de Tébessa - Larbi Tébessi", nameAr: "جامعة تبسة العربي التبسي", type: "UNIVERSITY", city: "Tébessa", wilaya: "Tébessa" },
+    { name: "Université d'El Oued - Hamma Lakhdar", nameAr: "جامعة الوادي حمة لخضر", type: "UNIVERSITY", city: "El Oued", wilaya: "El Oued" },
+    { name: "Université d'Ouargla - Kasdi Merbah", nameAr: "جامعة ورقلة قاصدي مرباح", type: "UNIVERSITY", city: "Ouargla", wilaya: "Ouargla" },
+    { name: "Université de Ghardaïa", nameAr: "جامعة غرداية", type: "UNIVERSITY", city: "Ghardaïa", wilaya: "Ghardaïa" },
+    { name: "Université d'Adrar - Ahmed Draia", nameAr: "جامعة أدرار أحمد دراية", type: "UNIVERSITY", city: "Adrar", wilaya: "Adrar" },
+    { name: "Université de Béchar - Mohamed Tahri", nameAr: "جامعة بشار محمد طاهري", type: "UNIVERSITY", city: "Béchar", wilaya: "Béchar" },
+    { name: "Université de Mostaganem - Abdelhamid Ibn Badis", nameAr: "جامعة مستغانم عبد الحميد ابن باديس", type: "UNIVERSITY", city: "Mostaganem", wilaya: "Mostaganem" },
+    { name: "Université de Mascara - Mustapha Stambouli", nameAr: "جامعة معسكر مصطفى اسطمبولي", type: "UNIVERSITY", city: "Mascara", wilaya: "Mascara" },
+    { name: "Université de Tiaret - Ibn Khaldoun", nameAr: "جامعة تيارت ابن خلدون", type: "UNIVERSITY", city: "Tiaret", wilaya: "Tiaret" },
+    { name: "Université d'Aïn Témouchent - Belhadj Bouchaib", nameAr: "جامعة عين تموشنت بلحاج بوشعيب", type: "UNIVERSITY", city: "Aïn Témouchent", wilaya: "Aïn Témouchent" },
+    { name: "Université de Relizane - Ahmed Zabana", nameAr: "جامعة غليزان أحمد زبانة", type: "UNIVERSITY", city: "Relizane", wilaya: "Relizane" },
 ];
 
 // ============================================================================
@@ -77,6 +112,10 @@ const domainsAndSpecialties = [
             { name: "Réseaux et Systèmes Distribués", nameAr: "الشبكات والأنظمة الموزعة", code: "RSD" },
             { name: "Sécurité Informatique", nameAr: "الأمن المعلوماتي", code: "SEC" },
             { name: "Informatique Générale", nameAr: "الإعلام الآلي العام", code: "INFO" },
+            { name: "Systèmes Embarqués", nameAr: "الأنظمة المدمجة", code: "SE" },
+            { name: "Science des Données", nameAr: "علم البيانات", code: "DS" },
+            { name: "Cloud Computing", nameAr: "الحوسبة السحابية", code: "CLOUD" },
+            { name: "Développement Web et Mobile", nameAr: "تطوير الويب والموبايل", code: "WEB" },
         ]
     },
     {
@@ -118,6 +157,31 @@ const domainsAndSpecialties = [
         specialties: [
             { name: "Architecture", nameAr: "الهندسة المعمارية", code: "ARCH" },
             { name: "Urbanisme", nameAr: "التعمير", code: "URB" },
+        ]
+    },
+    {
+        domain: { name: "Droit et Sciences Politiques", nameAr: "الحقوق والعلوم السياسية", code: "DSP" },
+        specialties: [
+            { name: "Droit Public", nameAr: "القانون العام", code: "DP" },
+            { name: "Droit Privé", nameAr: "القانون الخاص", code: "DPR" },
+            { name: "Sciences Politiques", nameAr: "العلوم السياسية", code: "SP" },
+        ]
+    },
+    {
+        domain: { name: "Sciences de la Nature et de la Vie", nameAr: "علوم الطبيعة والحياة", code: "SNV" },
+        specialties: [
+            { name: "Biologie", nameAr: "البيولوجيا", code: "BIO" },
+            { name: "Agronomie", nameAr: "الفلاحة", code: "AGRO" },
+            { name: "Biotechnologie", nameAr: "التكنولوجيا الحيوية", code: "BIOT" },
+            { name: "Sciences Alimentaires", nameAr: "علوم الأغذية", code: "ALIM" },
+        ]
+    },
+    {
+        domain: { name: "Sciences de la Terre et de l'Univers", nameAr: "علوم الأرض والكون", code: "STU" },
+        specialties: [
+            { name: "Géologie", nameAr: "الجيولوجيا", code: "GEO" },
+            { name: "Géophysique", nameAr: "الجيوفيزياء", code: "GEOP" },
+            { name: "Aménagement du Territoire", nameAr: "تهيئة الإقليم", code: "AMEN" },
         ]
     },
 ];
