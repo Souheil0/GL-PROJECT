@@ -1,3 +1,4 @@
+// Updated: 2026-01-25 - Text inputs for university, domain, specialty
 'use client';
 
 /**
@@ -281,7 +282,9 @@ export default function StudentRegisterPage() {
                                 value={formData.currentEstablishmentId}
                                 onChange={handleChange}
                                 className="appearance-none block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base"
+
                             />
+
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
