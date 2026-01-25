@@ -268,24 +268,20 @@ export default function StudentRegisterPage() {
                             />
                         </div>
 
+
                         <div>
                             <label htmlFor="currentEstablishmentId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
                                 Université / École
                             </label>
-                            <select
+                            <input
                                 id="currentEstablishmentId"
                                 name="currentEstablishmentId"
+                                type="text"
+                                placeholder="Ex: USTHB, ESI, ENP..."
                                 value={formData.currentEstablishmentId}
                                 onChange={handleChange}
-                                className="block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base bg-white"
-                            >
-                                <option value="">Sélectionner votre établissement</option>
-                                {establishments.map((est) => (
-                                    <option key={est._id} value={est._id}>
-                                        {est.name} ({est.city})
-                                    </option>
-                                ))}
-                            </select>
+                                className="appearance-none block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base"
+                            />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -293,44 +289,32 @@ export default function StudentRegisterPage() {
                                 <label htmlFor="currentDomainId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
                                     Domaine d'étude
                                 </label>
-                                <select
+                                <input
                                     id="currentDomainId"
                                     name="currentDomainId"
+                                    type="text"
+                                    placeholder="Ex: Informatique, Génie Civil..."
                                     value={formData.currentDomainId}
                                     onChange={handleChange}
-                                    className="block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base bg-white"
-                                >
-                                    <option value="">Sélectionner un domaine</option>
-                                    {domains.map((domain) => (
-                                        <option key={domain._id} value={domain._id}>
-                                            {domain.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                    className="appearance-none block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base"
+                                />
                             </div>
                             <div>
                                 <label htmlFor="currentSpecialtyId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
                                     Spécialité
                                 </label>
-                                <select
+                                <input
                                     id="currentSpecialtyId"
                                     name="currentSpecialtyId"
-                                    disabled={!formData.currentDomainId}
+                                    type="text"
+                                    placeholder="Ex: Génie Logiciel, IA..."
                                     value={formData.currentSpecialtyId}
                                     onChange={handleChange}
-                                    className="block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base bg-white disabled:bg-gray-100 disabled:text-gray-500"
-                                >
-                                    <option value="">
-                                        {formData.currentDomainId ? 'Sélectionner une spécialité' : 'Choisir un domaine d\'abord'}
-                                    </option>
-                                    {specialties.map((specialty) => (
-                                        <option key={specialty._id} value={specialty._id}>
-                                            {specialty.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                    className="appearance-none block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base"
+                                />
                             </div>
                         </div>
+
 
                         <div>
                             <label htmlFor="currentLevel" className="block text-sm font-bold text-[#2d2d2d] mb-1">
