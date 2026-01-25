@@ -1,0 +1,36 @@
+# ==============================================
+# DZ-Stagiaire - Configuration Environnement
+# ==============================================
+
+# ============================================
+# MongoDB Atlas Connection
+# ============================================
+# Remplacez cette ligne avec votre chaîne de connexion MongoDB Atlas
+# Format: mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/DATABASE?retryWrites=true&w=majority
+DATABASE_URL=mongodb+srv://dzstagiaire_admin:VOTRE_MOT_DE_PASSE@dz-stagiaire-cluster.xxxxx.mongodb.net/dz-stagiaire?retryWrites=true&w=majority
+
+# ============================================
+# JWT Secret
+# ============================================
+# Générez une clé secrète forte (64+ caractères aléatoires)
+# PowerShell: -join ((65..90) + (97..122) + (48..57) | Get-Random -Count 64 | % {[char]$_})
+JWT_SECRET=CHANGEZ_CETTE_CLE_SECRETE_PAR_UNE_VRAIE_CLE_ALEATOIRE_TRES_LONGUE
+
+# ============================================
+# Environment
+# ============================================
+NODE_ENV=development
+
+# ============================================
+# Next.js Public Variables
+# ============================================
+NEXT_PUBLIC_API_URL=http://localhost:3000
+
+# ============================================
+# Instructions
+# ============================================
+# 1. Copiez ce contenu dans un nouveau fichier nommé ".env.local"
+# 2. Remplacez DATABASE_URL par votre vraie chaîne de connexion MongoDB Atlas
+# 3. Remplacez JWT_SECRET par une clé secrète forte
+# 4. Redémarrez le serveur: npm run dev
+# 5. Exécutez le seed: npm run seed

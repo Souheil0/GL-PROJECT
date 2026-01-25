@@ -1,0 +1,22 @@
+# =================================================================
+# CONFIGURATION DU BACKEND DZ-STAGIAIRE
+# =================================================================
+# INSTRUCTIONS :
+# 1. Copiez tout le contenu ci-dessous.
+# 2. Collez-le dans votre fichier ".env" ou ".env.local" à la racine du projet.
+# 3. Sauvegardez le fichier.
+# 4. Redémarrez votre serveur (Ctrl+C puis "npm run dev").
+# 5. Exécutez "npm run seed" pour remplir la base de données.
+# =================================================================
+
+# MongoDB Atlas Connection
+DATABASE_URL=mongodb+srv://DB-DZ-Stagiaire:Souheil2005@cluster0.dktktfu.mongodb.net/dz-stagiaire?appName=Cluster0
+
+# JWT Secret (Clé générée pour la sécurité)
+JWT_SECRET=dz_stagiaire_secure_jwt_secret_key_74839201_complex_random_string_for_security
+
+# Environment
+NODE_ENV=development
+
+# Next.js Public Variables
+NEXT_PUBLIC_API_URL=http://localhost:3000
