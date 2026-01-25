@@ -54,16 +54,27 @@ export async function POST(request: NextRequest) {
                 role: UserRole.STUDENT,
             }], { session });
 
-            [studentProfile] = await StudentProfile.create([{
+
+            const profileData: any = {
                 userId: user._id,
                 firstName: data.firstName,
                 lastName: data.lastName,
                 phone: data.phone,
-                currentEstablishmentId: data.currentEstablishmentId,
-                currentDomainId: data.currentDomainId,
-                currentSpecialtyId: data.currentSpecialtyId,
                 currentLevel: data.currentLevel,
-            }], { session });
+            };
+
+            // Only add optional fields if they have values
+            if (data.currentEstablishmentId) {
+                profileData.currentEstablishmentId = data.currentEstablishmentId;
+            }
+            if (data.currentDomainId) {
+                profileData.currentDomainId = data.currentDomainId;
+            }
+            if (data.currentSpecialtyId) {
+                profileData.currentSpecialtyId = data.currentSpecialtyId;
+            }
+
+            [studentProfile] = await StudentProfile.create([profileData], { session });
 
             await session.commitTransaction();
         } catch (error) {
