@@ -43,59 +43,116 @@ export default function StudentRegisterPage() {
         currentLevel: 'L1',
     });
 
-    const [establishments, setEstablishments] = useState<Establishment[]>([]);
-    const [domains, setDomains] = useState<Domain[]>([]);
+    // Hardcoded establishments
+    const [establishments] = useState<Establishment[]>([
+        { _id: '1', name: "Université des Sciences et de la Technologie Houari Boumediene (USTHB)", city: "Bab Ezzouar" },
+        { _id: '2', name: "Université d'Alger 1 - Benyoucef Benkhedda", city: "Alger Centre" },
+        { _id: '3', name: "Université d'Alger 2 - Abou El Kacem Saâdallah", city: "Bouzareah" },
+        { _id: '4', name: "Université d'Alger 3", city: "Dely Brahim" },
+        { _id: '5', name: "École Nationale Supérieure d'Informatique (ESI)", city: "Oued Smar" },
+        { _id: '6', name: "École Supérieure d'Informatique (ESI-SBA)", city: "Sidi Bel Abbès" },
+        { _id: '7', name: "École Nationale Polytechnique (ENP)", city: "El Harrach" },
+        { _id: '8', name: "École des Hautes Études Commerciales (HEC Alger)", city: "Kouba" },
+        { _id: '9', name: "Université Ferhat Abbas - Sétif 1", city: "Sétif" },
+        { _id: '10', name: "Université des Frères Mentouri - Constantine 1", city: "Constantine" },
+        { _id: '11', name: "Université Mohamed Khider - Biskra", city: "Biskra" },
+        { _id: '12', name: "Université Badji Mokhtar - Annaba", city: "Annaba" },
+        { _id: '13', name: "Université Abou Bekr Belkaïd - Tlemcen", city: "Tlemcen" },
+        { _id: '14', name: "Université d'Oran 1 - Ahmed Ben Bella", city: "Oran" },
+        { _id: '15', name: "Université d'Oran 2 - Mohamed Benahmed", city: "Oran" },
+        { _id: '16', name: "Université de Béjaïa - Abderrahmane Mira", city: "Béjaïa" },
+        { _id: '17', name: "Université Mouloud Mammeri - Tizi Ouzou", city: "Tizi Ouzou" },
+        { _id: '18', name: "Université Djillali Liabes - Sidi Bel Abbès", city: "Sidi Bel Abbès" },
+        { _id: '19', name: "Université Dr. Moulay Tahar - Saïda", city: "Saïda" },
+        { _id: '20', name: "Université de Médéa - Yahia Farès", city: "Médéa" },
+        { _id: '21', name: "Université de Blida 1 - Saad Dahlab", city: "Blida" },
+        { _id: '22', name: "Université de Boumerdès - M'Hamed Bougara", city: "Boumerdès" },
+        { _id: '23', name: "Université de Chlef - Hassiba Benbouali", city: "Chlef" },
+        { _id: '24', name: "Université de Batna 1 - Hadj Lakhdar", city: "Batna" },
+        { _id: '25', name: "Université de Batna 2 - Mostefa Ben Boulaïd", city: "Batna" },
+        { _id: '26', name: "Université de Constantine 2 - Abdelhamid Mehri", city: "Constantine" },
+        { _id: '27', name: "Université de Constantine 3 - Salah Bounider", city: "Constantine" },
+        { _id: '28', name: "Université de Blida 2 - Lounici Ali", city: "El Affroun" },
+        { _id: '29', name: "École Supérieure en Sciences et Technologies de l'Informatique et du Numérique (ESTIN)", city: "Amizour" },
+    ]);
+
+    // Hardcoded domains
+    const [domains] = useState<Domain[]>([
+        { _id: 'ST', name: "Sciences et Technologies" },
+        { _id: 'GE', name: "Génie Électrique" },
+        { _id: 'SECG', name: "Sciences Économiques, Commerciales et de Gestion" },
+        { _id: 'MATH', name: "Mathématiques" },
+        { _id: 'GM', name: "Génie Mécanique" },
+        { _id: 'ARCH', name: "Architecture et Urbanisme" },
+        { _id: 'DSP', name: "Droit et Sciences Politiques" },
+        { _id: 'SNV', name: "Sciences de la Nature et de la Vie" },
+    ]);
+
+    // Hardcoded specialties by domain
+    const allSpecialties: Record<string, Specialty[]> = {
+        'ST': [
+            { _id: 'GL', name: "Génie Logiciel" },
+            { _id: 'SI', name: "Systèmes d'Information" },
+            { _id: 'IA', name: "Intelligence Artificielle" },
+            { _id: 'RSD', name: "Réseaux et Systèmes Distribués" },
+            { _id: 'SEC', name: "Sécurité Informatique" },
+            { _id: 'INFO', name: "Informatique Générale" },
+            { _id: 'SE', name: "Systèmes Embarqués" },
+            { _id: 'DS', name: "Science des Données" },
+            { _id: 'CLOUD', name: "Cloud Computing" },
+            { _id: 'WEB', name: "Développement Web et Mobile" },
+        ],
+        'GE': [
+            { _id: 'AUTO', name: "Automatique" },
+            { _id: 'ELEC', name: "Électronique" },
+            { _id: 'ELTR', name: "Électrotechnique" },
+            { _id: 'TELEC', name: "Télécommunications" },
+        ],
+        'SECG': [
+            { _id: 'FC', name: "Finance et Comptabilité" },
+            { _id: 'MNG', name: "Management" },
+            { _id: 'MKT', name: "Marketing" },
+            { _id: 'ECO', name: "Économie" },
+        ],
+        'MATH': [
+            { _id: 'MA', name: "Mathématiques Appliquées" },
+            { _id: 'RO', name: "Recherche Opérationnelle" },
+            { _id: 'STAT', name: "Statistiques" },
+        ],
+        'GM': [
+            { _id: 'GI', name: "Génie Industriel" },
+            { _id: 'EN', name: "Énergétique" },
+            { _id: 'CM', name: "Construction Mécanique" },
+        ],
+        'ARCH': [
+            { _id: 'ARCH', name: "Architecture" },
+            { _id: 'URB', name: "Urbanisme" },
+        ],
+        'DSP': [
+            { _id: 'DP', name: "Droit Public" },
+            { _id: 'DPR', name: "Droit Privé" },
+            { _id: 'SP', name: "Sciences Politiques" },
+        ],
+        'SNV': [
+            { _id: 'BIO', name: "Biologie" },
+            { _id: 'AGRO', name: "Agronomie" },
+            { _id: 'BIOT', name: "Biotechnologie" },
+            { _id: 'ALIM', name: "Sciences Alimentaires" },
+        ],
+    };
+
     const [specialties, setSpecialties] = useState<Specialty[]>([]);
 
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [isLoadingData, setIsLoadingData] = useState(true);
 
-    // Fetch initial data (Establishments and Domains)
+    // Update specialties when domain changes
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const [estRes, domRes] = await Promise.all([
-                    fetch('/api/data/establishments'),
-                    fetch('/api/data/domains')
-                ]);
-
-                const estData = await estRes.json();
-                const domData = await domRes.json();
-
-                if (estData.success) setEstablishments(estData.data.establishments);
-                if (domData.success) setDomains(domData.data.domains);
-            } catch (err) {
-                console.error('Failed to fetch registration data', err);
-                setError('Impossible de charger les données du formulaire. Veuillez rafraîchir la page.');
-            } finally {
-                setIsLoadingData(false);
-            }
-        };
-
-        fetchData();
-    }, []);
-
-    // Fetch specialties when domain changes
-    useEffect(() => {
-        const fetchSpecialties = async () => {
-            if (!formData.currentDomainId) {
-                setSpecialties([]);
-                return;
-            }
-
-            try {
-                const res = await fetch(`/api/data/specialties?domainId=${formData.currentDomainId}`);
-                const data = await res.json();
-                if (data.success) {
-                    setSpecialties(data.data.specialties);
-                }
-            } catch (err) {
-                console.error('Failed to fetch specialties', err);
-            }
-        };
-
-        fetchSpecialties();
+        if (formData.currentDomainId) {
+            setSpecialties(allSpecialties[formData.currentDomainId] || []);
+        } else {
+            setSpecialties([]);
+        }
     }, [formData.currentDomainId]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -127,14 +184,6 @@ export default function StudentRegisterPage() {
             setIsLoading(false);
         }
     };
-
-    if (isLoadingData) {
-        return (
-            <div className="min-h-screen bg-white flex justify-center items-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2557a7]"></div>
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen bg-white flex flex-col items-center pt-12 px-4 sm:px-6 lg:px-8 pb-12">
