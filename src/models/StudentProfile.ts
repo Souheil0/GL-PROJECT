@@ -30,9 +30,9 @@ const StudentCompetencySchema = new Schema<any>({
 
 export interface IStudentProfileDocument extends Omit<IStudentProfile, 'id' | 'user' | 'currentEstablishment' | 'currentDomain' | 'currentSpecialty' | 'userId' | 'currentEstablishmentId' | 'currentDomainId' | 'currentSpecialtyId'>, Document {
     userId: mongoose.Types.ObjectId;
-    currentEstablishmentId: mongoose.Types.ObjectId;
-    currentDomainId: mongoose.Types.ObjectId;
-    currentSpecialtyId: mongoose.Types.ObjectId;
+    currentEstablishmentId?: string;
+    currentDomainId?: string;
+    currentSpecialtyId?: string;
 }
 
 const StudentProfileSchema = new Schema<IStudentProfileDocument>({
@@ -44,9 +44,9 @@ const StudentProfileSchema = new Schema<IStudentProfileDocument>({
     city: { type: String },
     wilaya: { type: String },
 
-    currentEstablishmentId: { type: Schema.Types.ObjectId, ref: 'Establishment', required: true },
-    currentDomainId: { type: Schema.Types.ObjectId, ref: 'Domain', required: true },
-    currentSpecialtyId: { type: Schema.Types.ObjectId, ref: 'Specialty', required: true },
+    currentEstablishmentId: { type: String },
+    currentDomainId: { type: String },
+    currentSpecialtyId: { type: String },
     currentLevel: { type: String, enum: ['L1', 'L2', 'L3', 'M1', 'M2', 'DOCTORATE', 'OTHER'], required: true },
 
     bio: { type: String },
