@@ -26,7 +26,7 @@ export const registerStudentSchema = z.object({
         .regex(/[0-9]/, 'Password must contain at least one number'),
     firstName: z.string().min(2, 'First name must be at least 2 characters'),
     lastName: z.string().min(2, 'Last name must be at least 2 characters'),
-    phone: z.string().regex(/^(0)(5|6|7)[0-9]{8}$/, 'Invalid Algerian phone number'),
+    phone: z.string().regex(/^(\+213|0)(5|6|7)[0-9]{8}$/, 'Invalid Algerian phone number (format: 05XXXXXXXX or +2135XXXXXXXX)'),
     currentEstablishmentId: z.string().optional(),
     currentDomainId: z.string().optional(),
     currentSpecialtyId: z.string().optional(),
@@ -42,7 +42,7 @@ export const registerCompanySchema = z.object({
         .regex(/[0-9]/, 'Password must contain at least one number'),
     companyName: z.string().min(2, 'Company name must be at least 2 characters'),
     sector: z.string().min(2, 'Sector is required'),
-    phone: z.string().regex(/^(0)(5|6|7)[0-9]{8}$/, 'Invalid Algerian phone number'),
+    phone: z.string().regex(/^(\+213|0)(5|6|7)[0-9]{8}$/, 'Invalid Algerian phone number (format: 05XXXXXXXX or +2135XXXXXXXX)'),
     city: z.string().min(2, 'City is required'),
     wilaya: z.string().min(2, 'Wilaya is required'),
 });
