@@ -27,9 +27,9 @@ export const registerStudentSchema = z.object({
     firstName: z.string().min(2, 'First name must be at least 2 characters'),
     lastName: z.string().min(2, 'Last name must be at least 2 characters'),
     phone: z.string().regex(/^(0)(5|6|7)[0-9]{8}$/, 'Invalid Algerian phone number'),
-    currentEstablishmentId: z.string().min(1, 'Establishment is required'),
-    currentDomainId: z.string().min(1, 'Domain is required'),
-    currentSpecialtyId: z.string().min(1, 'Specialty is required'),
+    currentEstablishmentId: z.string().optional(),
+    currentDomainId: z.string().optional(),
+    currentSpecialtyId: z.string().optional(),
     currentLevel: z.enum(['L1', 'L2', 'L3', 'M1', 'M2', 'DOCTORATE', 'OTHER']),
 });
 
