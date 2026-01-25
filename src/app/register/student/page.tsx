@@ -270,12 +270,11 @@ export default function StudentRegisterPage() {
 
                         <div>
                             <label htmlFor="currentEstablishmentId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
-                                Université / École *
+                                Université / École
                             </label>
                             <select
                                 id="currentEstablishmentId"
                                 name="currentEstablishmentId"
-                                required
                                 value={formData.currentEstablishmentId}
                                 onChange={handleChange}
                                 className="block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base bg-white"
@@ -292,12 +291,11 @@ export default function StudentRegisterPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label htmlFor="currentDomainId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
-                                    Domaine d'étude *
+                                    Domaine d'étude
                                 </label>
                                 <select
                                     id="currentDomainId"
                                     name="currentDomainId"
-                                    required
                                     value={formData.currentDomainId}
                                     onChange={handleChange}
                                     className="block w-full px-3 py-3 border border-[#d4d2d0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2557a7] focus:border-transparent sm:text-base bg-white"
@@ -312,12 +310,11 @@ export default function StudentRegisterPage() {
                             </div>
                             <div>
                                 <label htmlFor="currentSpecialtyId" className="block text-sm font-bold text-[#2d2d2d] mb-1">
-                                    Spécialité *
+                                    Spécialité
                                 </label>
                                 <select
                                     id="currentSpecialtyId"
                                     name="currentSpecialtyId"
-                                    required
                                     disabled={!formData.currentDomainId}
                                     value={formData.currentSpecialtyId}
                                     onChange={handleChange}
