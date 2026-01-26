@@ -173,7 +173,7 @@ export default function LoginPage() {
                                 Entreprise
                             </button>
                             <button
-                                onClick={() => { setEmail('admin@dz-stagiaire.com'); setPassword('password123'); }}
+                                onClick={() => { setEmail('s_namous@estin.dz'); setPassword('Souheil123'); }}
                                 className="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded hover:bg-gray-200"
                             >
                                 Admin
