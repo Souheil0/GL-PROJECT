@@ -53,20 +53,25 @@ export const registerCompanySchema = z.object({
 
 export const createOfferSchema = z.object({
     title: z.string().min(5, 'Title must be at least 5 characters'),
-    description: z.string().min(50, 'Description must be at least 50 characters'),
-    type: z.nativeEnum(OfferType),
+    description: z.string().min(20, 'Description must be at least 20 characters'),
+    type: z.enum(['STAGE', 'PFE', 'EMPLOI']),
     duration: z.string().optional(),
     location: z.string().min(2, 'Location is required'),
-    city: z.string().min(2, 'City is required'),
+    city: z.string().optional(),
     wilaya: z.string().min(2, 'Wilaya is required'),
-    isRemote: z.boolean(),
-    requiredSpecialtyIds: z.array(z.string()).min(1, 'At least one specialty is required'),
-    requiredCompetencyIds: z.array(z.string()),
+    isRemote: z.boolean().optional(),
+    requiredSpecialtyIds: z.array(z.string()).optional(),
+    requiredCompetencyIds: z.array(z.string()).optional(),
     minLevel: z.enum(['L1', 'L2', 'L3', 'M1', 'M2']).optional(),
-    isTargeted: z.boolean(),
-    targetEstablishmentIds: z.array(z.string()),
+    isTargeted: z.boolean().optional(),
+    targetEstablishmentIds: z.array(z.string()).optional(),
     externalTestUrl: z.string().url().optional().or(z.literal('')),
     applicationDeadline: z.string().optional(),
+    domain: z.string().optional(),
+    specialty: z.string().optional(),
+    requirements: z.string().optional(),
+    salary: z.string().optional(),
+    startDate: z.string().optional(),
 });
 
 export const updateOfferSchema = createOfferSchema.partial();

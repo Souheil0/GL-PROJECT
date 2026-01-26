@@ -30,6 +30,13 @@ const OfferSchema = new Schema<IOfferDocument>({
     externalTestUrl: { type: String },
     applicationDeadline: { type: Date },
 
+    // Additional fields for simplified form
+    domain: { type: String },
+    specialty: { type: String },
+    requirements: { type: String },
+    salary: { type: String },
+    startDate: { type: Date },
+
     status: { type: String, enum: Object.values(OfferStatus), default: OfferStatus.DRAFT },
 
     viewCount: { type: Number, default: 0 },

@@ -77,15 +77,27 @@ function CompanyDashboard() {
                         <h1 className="text-2xl font-bold text-[#2d2d2d]">Tableau de bord entreprise</h1>
                         <p className="text-[#595959] mt-1">Gérez vos offres et recrutements</p>
                     </div>
-                    <Link
-                        href="/dashboard/company/offers/new"
-                        className="px-4 py-2 bg-[#2557a7] text-white font-bold rounded-lg hover:bg-[#0f4094] transition-colors flex items-center gap-2"
-                    >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                        </svg>
-                        Nouvelle Offre
-                    </Link>
+                    <div className="flex gap-3">
+                        <button
+                            onClick={() => {
+                                if (confirm('Voulez-vous vous déconnecter ?')) {
+                                    window.location.href = '/login';
+                                }
+                            }}
+                            className="px-4 py-2 bg-white border border-[#d4d2d0] text-[#2d2d2d] rounded-lg hover:bg-gray-50 font-medium"
+                        >
+                            Déconnexion
+                        </button>
+                        <Link
+                            href="/dashboard/company/offers/new"
+                            className="px-4 py-2 bg-[#2557a7] text-white font-bold rounded-lg hover:bg-[#0f4094] transition-colors flex items-center gap-2"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                            </svg>
+                            Nouvelle Offre
+                        </Link>
+                    </div>
                 </div>
             </div>
 

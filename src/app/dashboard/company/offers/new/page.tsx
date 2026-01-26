@@ -38,19 +38,31 @@ export default function NewOfferPage() {
         setIsLoading(true);
 
         try {
+            // Prepare data with defaults for optional fields
+            const offerData = {
+                ...formData,
+                city: formData.location, // Use location as city if not provided separately
+                isRemote: false,
+                isTargeted: false,
+                requiredSpecialtyIds: [],
+                requiredCompetencyIds: [],
+                targetEstablishmentIds: [],
+            };
+
             const response = await fetch('/api/offers', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData),
+                body: JSON.stringify(offerData),
             });
 
             if (response.ok) {
+                alert('Offre publiée avec succès !');
                 router.push('/dashboard/company');
             } else {
                 const data = await response.json();
-                setError(data.error || 'Erreur lors de la création de l\'offre');
+                setError(data.error?.message || 'Erreur lors de la création de l\'offre');
             }
         } catch (err) {
             setError('Une erreur est survenue');
