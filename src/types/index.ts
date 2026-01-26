@@ -309,6 +309,13 @@ export interface IOffer {
   externalTestUrl?: string; // Link to external technical test
   applicationDeadline?: Date;
 
+  // Additional fields for simplified form
+  domain?: string;
+  specialty?: string;
+  requirements?: string;
+  salary?: string;
+  startDate?: Date;
+
   // Status
   status: OfferStatus;
 
