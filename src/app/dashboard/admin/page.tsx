@@ -57,6 +57,52 @@ function AdminDashboard() {
         }
     };
 
+    const handleValidate = async (companyId: string) => {
+        try {
+            const response = await fetch(`/api/admin/companies/${companyId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'validate' }),
+            });
+
+            if (response.ok) {
+                // Refresh data after validation
+                await fetchData();
+                alert('Entreprise validée avec succès !');
+            } else {
+                alert('Erreur lors de la validation');
+            }
+        } catch (error) {
+            console.error('Validation error:', error);
+            alert('Erreur lors de la validation');
+        }
+    };
+
+    const handleReject = async (companyId: string) => {
+        if (!confirm('Êtes-vous sûr de vouloir refuser cette entreprise ?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/admin/companies/${companyId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'reject' }),
+            });
+
+            if (response.ok) {
+                // Refresh data after rejection
+                await fetchData();
+                alert('Entreprise refusée et supprimée');
+            } else {
+                alert('Erreur lors du refus');
+            }
+        } catch (error) {
+            console.error('Rejection error:', error);
+            alert('Erreur lors du refus');
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-white">
@@ -100,6 +146,16 @@ function AdminDashboard() {
                         <h1 className="text-2xl font-bold text-[#2d2d2d]">Vue d'ensemble</h1>
                         <p className="text-[#595959]">Bienvenue, Administrateur</p>
                     </div>
+                    <button
+                        onClick={() => {
+                            if (confirm('Voulez-vous vous déconnecter ?')) {
+                                window.location.href = '/login';
+                            }
+                        }}
+                        className="px-4 py-2 bg-white border border-[#d4d2d0] text-[#2d2d2d] rounded-lg hover:bg-gray-50 font-medium"
+                    >
+                        Déconnexion
+                    </button>
                 </header>
 
                 {/* Stats Cards */}
@@ -150,10 +206,16 @@ function AdminDashboard() {
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
-                                        <button className="px-3 py-1 bg-[#e6f4ea] text-[#137333] rounded-lg text-sm font-bold hover:bg-[#ceead6]">
+                                        <button
+                                            onClick={() => handleValidate(company.id)}
+                                            className="px-3 py-1 bg-[#e6f4ea] text-[#137333] rounded-lg text-sm font-bold hover:bg-[#ceead6]"
+                                        >
                                             Valider
                                         </button>
-                                        <button className="px-3 py-1 bg-[#fce8e6] text-[#c5221f] rounded-lg text-sm font-bold hover:bg-[#fad2cf]">
+                                        <button
+                                            onClick={() => handleReject(company.id)}
+                                            className="px-3 py-1 bg-[#fce8e6] text-[#c5221f] rounded-lg text-sm font-bold hover:bg-[#fad2cf]"
+                                        >
                                             Refuser
                                         </button>
                                     </div>
